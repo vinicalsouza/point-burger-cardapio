@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Point Burger — cardápio digital de demonstração para portfólio: lanches, combos, pizzas, porções, bebidas e sobremesas, com busca, sacola de pedidos e finalização pelo WhatsApp. Modelo de cardápio digital para restaurantes e lanchonetes.">
+<link rel="icon" href="data:,">
+<title>Point Burger — Cardápio Digital | Demonstração</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF8F0; --surface:#FFFFFF; --card:#FFF1DF; --ink:#221407; --muted:#75604C;
+  --accent:#D62828; --accent-dark:#A81C1C; --accent-soft:#FDE8E4;
+  --amber:#F59E0B; --amber-soft:#FEF3C7; --green:#1E9E4A; --green-dark:#157347;
+  --line:#F0DEC8; --header-bg:rgba(255,248,240,.94);
+  --shadow:0 14px 34px rgba(90,40,0,.14); --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#171008; --surface:#241A10; --card:#2B1E11; --ink:#FFF3E2; --muted:#D3B99A;
+    --accent:#FF5A4E; --accent-dark:#FF7A6E; --accent-soft:#3D1B14;
+    --amber:#FBBF24; --amber-soft:#33270B; --green:#4ADE80; --green-dark:#4ADE80;
+    --line:#42301C; --header-bg:rgba(23,16,8,.94);
+    --shadow:0 14px 34px rgba(0,0,0,.5);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Manrope",system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:96px}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Bebas Neue","Arial Narrow",sans-serif;letter-spacing:.03em;line-height:1;margin:0;font-weight:400}
+p{margin:0}
+button{font-family:inherit}
+.wrap{width:min(1060px,100% - 32px);margin:0 auto}
+
+/* Header fixo compacto */
+header{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--header-bg);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:48px}
+.brand-mark{width:44px;height:44px;border-radius:12px;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:"Bebas Neue",sans-serif;font-size:24px;flex:none;padding-top:3px}
+.brand strong{font-family:"Bebas Neue",sans-serif;font-size:24px;letter-spacing:.04em;line-height:1;display:block;padding-top:3px}
+.brand small{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.status{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;padding:8px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);white-space:nowrap}
+.status .dot{width:9px;height:9px;border-radius:50%;background:var(--green);flex:none}
+.status.closed .dot{background:var(--accent)}
+.cart-btn{position:relative;width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:21px;color:var(--ink);flex:none}
+.cart-count{position:absolute;top:-7px;right:-7px;min-width:22px;height:22px;border-radius:999px;background:var(--accent);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;padding:0 5px}
+.header-actions{display:flex;align-items:center;gap:10px}
+@media(max-width:520px){.status .status-time{display:none}}
+
+/* Capa da loja */
+.store{padding-top:64px}
+.cover{height:210px;position:relative}
+.cover img{width:100%;height:100%;object-fit:cover}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.45))}
+@media(min-width:760px){.cover{height:300px}}
+.store-card{position:relative;margin-top:-52px;background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:22px}
+.demo-tag{display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:8px 13px;border-radius:999px;margin-bottom:14px}
+.demo-tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.store-card h1{font-size:clamp(38px,7vw,54px)}
+.store-card h1 span{color:var(--accent)}
+.store-sub{color:var(--muted);font-weight:600;margin-top:2px}
+.store-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+@media(max-width:640px){.store-meta{grid-template-columns:1fr 1fr}}
+.meta-item{background:var(--card);border-radius:14px;padding:12px 14px}
+.meta-item strong{display:block;font-size:15px;line-height:1.25}
+.meta-item span{font-size:12.5px;color:var(--muted);font-weight:600}
+.meta-item .stars{color:var(--amber)}
+
+/* Busca */
+.search-box{margin-top:20px;position:relative}
+.search-box input{width:100%;min-height:54px;border:1.5px solid var(--line);border-radius:999px;padding:14px 20px 14px 50px;font-size:16px;font-family:inherit;background:var(--bg);color:var(--ink)}
+.search-box input:focus{outline:2px solid var(--accent);border-color:transparent}
+.search-box .ic{position:absolute;left:19px;top:50%;transform:translateY(-50%);font-size:18px;pointer-events:none}
+
+/* Categorias */
+.cats{position:sticky;top:64px;z-index:40;background:var(--header-bg);backdrop-filter:blur(14px);margin:22px -16px 0;padding:10px 16px;border-bottom:1px solid var(--line)}
+.cats-row{display:flex;gap:9px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cats-row::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:48px;padding:12px 20px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);font-weight:800;font-size:15px;cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* Itens */
+main{padding:8px 0 10px}
+.cat-title{font-size:30px;margin:26px 0 4px}
+.cat-title span{color:var(--accent)}
+.results-info{color:var(--muted);font-size:14px;font-weight:600;margin-bottom:14px}
+.items{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:700px){.items{grid-template-columns:1fr 1fr}}
+.item{display:flex;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px;align-items:stretch}
+.item img{width:104px;height:104px;object-fit:cover;border-radius:13px;flex:none}
+@media(min-width:700px){.item img{width:118px;height:118px}}
+.item-body{flex:1;display:flex;flex-direction:column;min-width:0}
+.item h3{font-size:21px;letter-spacing:.04em}
+.item p{color:var(--muted);font-size:13.5px;line-height:1.45;margin-top:3px}
+.item-foot{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.price{font-weight:800;font-size:17px;color:var(--green-dark)}
+.item-tag{align-self:flex-start;background:var(--amber-soft);color:#92600A;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:4px 9px;border-radius:999px;margin-bottom:5px}
+@media (prefers-color-scheme: dark){.item-tag{color:var(--amber)}}
+.add-btn{width:48px;height:48px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:26px;font-weight:800;cursor:pointer;display:grid;place-items:center;flex:none;line-height:1;transition:.15s}
+.add-btn:hover{background:var(--accent-dark)}
+.add-btn:active{transform:scale(.93)}
+.add-btn.added{background:var(--green)}
+.qty-ctrl{display:flex;align-items:center;gap:4px;flex:none}
+.qty-ctrl button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-size:21px;font-weight:800;cursor:pointer;display:grid;place-items:center}
+.qty-ctrl .qty{min-width:26px;text-align:center;font-weight:800;font-size:16px}
+.empty{display:none;text-align:center;padding:44px 20px;background:var(--surface);border:1.5px dashed var(--line);border-radius:var(--radius)}
+.empty.show{display:block}
+.empty .big{font-size:40px;margin-bottom:8px}
+.empty strong{font-size:17px;display:block}
+.empty p{color:var(--muted);font-size:14.5px;margin-top:4px}
+
+/* Info */
+.info-grid{display:grid;grid-template-columns:1fr;gap:14px;margin:34px 0 6px}
+@media(min-width:700px){.info-grid{grid-template-columns:1fr 1fr 1fr}}
+.info-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.info-card .ic{font-size:24px;margin-bottom:8px}
+.info-card h3{font-size:21px;margin-bottom:6px}
+.info-card p,.info-card li{color:var(--muted);font-size:14.5px}
+.info-card ul{list-style:none;padding:0;margin:0;display:grid;gap:5px}
+.info-card ul li{display:flex;justify-content:space-between;gap:12px}
+
+/* Barra do pedido */
+.cart-bar{position:fixed;left:0;right:0;bottom:0;z-index:55;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%)}
+.cart-bar-btn{width:min(1060px,100%);margin:0 auto;display:none;width:100%;min-height:58px;border:0;border-radius:16px;background:var(--accent);color:#fff;font-weight:800;font-size:16.5px;cursor:pointer;align-items:center;justify-content:space-between;padding:14px 20px;box-shadow:var(--shadow);font-family:inherit}
+.cart-bar-btn.show{display:flex}
+.cart-bar-btn:hover{background:var(--accent-dark)}
+
+/* Modal do pedido */
+.overlay{position:fixed;inset:0;z-index:80;background:rgba(15,8,2,.6);display:none;align-items:flex-end;justify-content:center}
+.overlay.open{display:flex}
+@media(min-width:700px){.overlay{align-items:center;padding:20px}}
+.sheet{background:var(--surface);width:100%;max-width:560px;max-height:92vh;overflow-y:auto;border-radius:24px 24px 0 0;padding:24px 20px calc(20px + env(safe-area-inset-bottom))}
+@media(min-width:700px){.sheet{border-radius:24px}}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.sheet-head h2{font-size:32px}
+.close-btn{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:19px;cursor:pointer;flex:none}
+.order-item{display:flex;gap:10px;align-items:center;padding:13px 0;border-bottom:1px dashed var(--line)}
+.order-item img{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none}
+.order-item .oi-body{flex:1;min-width:0}
+.order-item strong{font-size:14.5px;display:block;line-height:1.3}
+.order-item span{font-size:13px;color:var(--muted)}
+.order-item .oi-price{font-weight:800;font-size:14.5px;white-space:nowrap}
+.order-item .qty-ctrl button{width:40px;height:40px;font-size:18px}
+.remove-btn{min-height:48px;padding:8px 6px;border:0;background:none;color:var(--accent);font-weight:800;font-size:13px;cursor:pointer}
+.totals{margin-top:16px;display:grid;gap:7px;font-size:15px}
+.totals div{display:flex;justify-content:space-between;gap:12px}
+.totals .muted{color:var(--muted)}
+.totals .grand{border-top:1px solid var(--line);padding-top:11px;font-size:18px;font-weight:800}
+.obs-label{font-size:13px;font-weight:800;display:block;margin:18px 0 7px}
+textarea.obs{width:100%;min-height:78px;border:1.5px solid var(--line);border-radius:13px;padding:12px 14px;font-size:15.5px;font-family:inherit;background:var(--bg);color:var(--ink);resize:vertical}
+textarea.obs:focus{outline:2px solid var(--accent);border-color:transparent}
+.finish-btn{width:100%;min-height:56px;margin-top:16px;border:0;border-radius:14px;background:#1FA855;color:#fff;font-weight:800;font-size:16.5px;cursor:pointer;font-family:inherit}
+.finish-btn:hover{background:#178A44}
+.clear-btn{width:100%;min-height:48px;margin-top:8px;border:0;background:none;color:var(--muted);font-weight:700;font-size:14.5px;cursor:pointer;font-family:inherit}
+.demo-note{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px}
+.empty-order{text-align:center;padding:28px 10px;color:var(--muted)}
+.empty-order .big{font-size:38px;margin-bottom:6px}
+
+/* Rodapé */
+footer.site{border-top:1px solid var(--line);padding:30px 0 10px;margin-top:36px}
+footer.site .foot-brand{font-family:"Bebas Neue",sans-serif;font-size:26px;letter-spacing:.04em}
+footer.site p{color:var(--muted);font-size:13.5px;max-width:64ch;margin-top:8px}
+.credit strong{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%) translateY(16px);z-index:90;background:var(--ink);color:var(--bg);font-weight:800;font-size:14.5px;padding:13px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;white-space:nowrap;max-width:calc(100% - 32px);overflow:hidden;text-overflow:ellipsis}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.toast,.add-btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-in">
+    <a class="brand" href="#topo" aria-label="Point Burger — início">
+      <span class="brand-mark">P</span>
+      <span><strong>Point Burger</strong><small>Lanchonete • São Roque – SP</small></span>
+    </a>
+    <div class="header-actions">
+      <span class="status" id="openStatus" role="status"><span class="dot"></span><span id="statusText">Verificando…</span><span class="status-time" id="statusTime"></span></span>
+      <button class="cart-btn" id="headerCartBtn" aria-label="Abrir meu pedido">🧺<span class="cart-count" id="cartCount" hidden>0</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="store" id="topo">
+  <div class="cover">
+    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80" alt="Interior de lanchonete com mesas e clientes fazendo pedidos no balcão" fetchpriority="high">
+  </div>
+  <div class="wrap">
+    <div class="store-card">
+      <span class="demo-tag">Cardápio de demonstração • Portfólio</span>
+      <h1>Point <span>Burger</span></h1>
+      <p class="store-sub">Smash burgers, pizzas, porções e milkshakes — do jeito que São Roque gosta. Peça pelo cardápio e receba em casa ou retire no balcão.</p>
+      <div class="store-meta">
+        <div class="meta-item"><strong><span class="stars">★</span> 4,8</strong><span>avaliação fictícia • 320+ avaliações</span></div>
+        <div class="meta-item"><strong>30–45 min</strong><span>tempo médio de entrega</span></div>
+        <div class="meta-item"><strong>R$ 5,00</strong><span>taxa de entrega • grátis acima de R$ 60</span></div>
+        <div class="meta-item"><strong>Todos os dias</strong><span>11h às 23h • pedido mínimo R$ 15</span></div>
+      </div>
+      <div class="search-box">
+        <span class="ic" aria-hidden="true">🔎</span>
+        <input type="search" id="searchInput" placeholder="Buscar no cardápio: ex. bacon, pizza, milkshake…" aria-label="Buscar itens do cardápio">
+      </div>
+    </div>
+
+    <nav class="cats" aria-label="Categorias do cardápio">
+      <div class="cats-row" id="catsRow" role="tablist"></div>
+    </nav>
+
+    <main>
+      <h2 class="cat-title" id="catTitle">Cardápio</h2>
+      <p class="results-info" id="resultsInfo"></p>
+      <div class="items" id="itemsGrid"></div>
+      <div class="empty" id="emptyState">
+        <div class="big">🔍</div>
+        <strong>Nenhum item encontrado</strong>
+        <p>Tente outro termo ou escolha outra categoria do cardápio.</p>
+      </div>
+    </main>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="ic">📍</div>
+        <h3>Endereço</h3>
+        <p>Av. Exemplo, 456 — Centro<br>São Roque – SP<br><br>Endereço fictício, usado apenas nesta demonstração. Retirada no balcão em ±20 min.</p>
+      </div>
+      <div class="info-card">
+        <div class="ic">🕐</div>
+        <h3>Horário de funcionamento</h3>
+        <ul>
+          <li><span>Segunda a domingo</span><strong>11h – 23h</strong></li>
+          <li><span>Delivery</span><strong>11h – 22h30</strong></li>
+          <li><span>Cozinha fecha</span><strong>22h30</strong></li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <div class="ic">💳</div>
+        <h3>Pagamento e entrega</h3>
+        <p>Pix, cartão de crédito/débito e dinheiro na entrega ou na retirada. Taxa de entrega de R$ 5,00 — grátis em pedidos acima de R$ 60,00.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <span class="foot-brand">Point Burger</span>
+    <p>Cardápio digital de demonstração criado por <strong>Vinícius Almendanha de Souza</strong> — Desenvolvedor Front-End • HTML, CSS e JavaScript • FATEC São Roque. Lanchonete, itens, preços e contatos são fictícios, para fins de portfólio. Modelo de cardápio digital para restaurantes e lanchonetes.</p>
+  </div>
+</footer>
+
+<!-- Barra fixa do pedido -->
+<div class="cart-bar">
+  <button class="cart-bar-btn" id="cartBarBtn" aria-haspopup="dialog">
+    <span id="cartBarText">Ver pedido</span><span id="cartBarTotal">R$ 0,00</span>
+  </button>
+</div>
+
+<!-- Resumo do pedido -->
+<div class="overlay" id="orderOverlay">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head">
+      <h2 id="sheetTitle">Meu pedido</h2>
+      <button class="close-btn" id="closeSheetBtn" aria-label="Fechar resumo do pedido">✕</button>
+    </div>
+    <div id="orderList"></div>
+    <div id="orderDetails">
+      <div class="totals">
+        <div class="muted"><span>Subtotal</span><span id="subTotalEl">R$ 0,00</span></div>
+        <div class="muted"><span>Taxa de entrega</span><span id="feeEl">R$ 5,00</span></div>
+        <div class="grand"><span>Total</span><span id="grandTotalEl">R$ 0,00</span></div>
+      </div>
+      <label class="obs-label" for="obsInput">Observações do pedido</label>
+      <textarea class="obs" id="obsInput" placeholder="Ex.: tirar a cebola, ponto da carne, troco para R$ 50…"></textarea>
+      <button class="finish-btn" id="finishBtn">Finalizar pedido pelo WhatsApp 💬</button>
+      <button class="clear-btn" id="clearBtn">Esvaziar sacola</button>
+      <p class="demo-note">Demonstração: o botão monta a mensagem do pedido e abre o WhatsApp em um número fictício (11) 99999-9999. Nenhum pedido real é enviado.</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var WHATSAPP = 'https://wa.me/5511999999999';
+  var DELIVERY_FEE = 5.00, FREE_ABOVE = 60.00;
+  var OPEN_HOUR = 11, CLOSE_HOUR = 23; // horário fictício: todos os dias, 11h–23h
+
+  var CATEGORIES = ['Todos','Lanches','Combos','Pizzas','Porções','Bebidas','Sobremesas'];
+
+  var ITEMS = [
+    // Lanches
+    {id:1, cat:'Lanches', name:'Point Smash Duplo', desc:'Dois smash de 90g, queijo cheddar, picles, cebola roxa e molho da casa no pão brioche.', price:32.90, tag:'Mais pedido', img:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80', alt:'Hambúrguer smash duplo com queijo cheddar derretido'},
+    {id:2, cat:'Lanches', name:'X-Bacon da Casa', desc:'Blend 160g, bacon crocante, queijo prato, alface, tomate e maionese defumada.', price:36.90, img:'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80', alt:'Hambúrguer com bacon crocante e queijo derretido'},
+    {id:3, cat:'Lanches', name:'Cheeseburger Clássico', desc:'Blend 160g, dobro de queijo cheddar, picles e molho especial no pão de batata.', price:28.90, img:'https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=800&q=80', alt:'Cheeseburger clássico com cheddar e picles'},
+    {id:4, cat:'Lanches', name:'Veggie Fresh', desc:'Hambúrguer de grão-de-bico, queijo coalho, rúcula, tomate confit e maionese de ervas.', price:27.90, tag:'Vegetariano', img:'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80', alt:'Prato vegetariano colorido com grãos, folhas e legumes frescos'},
+    // Combos
+    {id:5, cat:'Combos', name:'Combo Point', desc:'Point Smash + batata frita crocante + refrigerante lata 350 ml. O combo individual da casa.', price:44.90, tag:'Melhor custo', img:'https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=800&q=80', alt:'Combo com hambúrguer, batata frita e bebida'},
+    {id:6, cat:'Combos', name:'Combo Casal', desc:'2 X-Bacon da Casa + porção grande de fritas com cheddar + 2 refrigerantes lata.', price:79.90, img:'https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&fit=crop&w=800&q=80', alt:'Combo para duas pessoas com lanches e acompanhamentos'},
+    // Pizzas
+    {id:7, cat:'Pizzas', name:'Pizza Marguerita', desc:'Molho de tomate fresco, muçarela de búfala, manjericão e fio de azeite. Tamanho média (6 fatias).', price:49.90, img:'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80', alt:'Pizza marguerita com manjericão fresco'},
+    {id:8, cat:'Pizzas', name:'Pizza Pepperoni', desc:'Muçarela, pepperoni crocante e orégano sobre massa de fermentação lenta. Média (6 fatias).', price:54.90, tag:'Picante leve', img:'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80', alt:'Fatia de pizza de pepperoni com queijo puxando'},
+    {id:9, cat:'Pizzas', name:'Pizza Quatro Queijos', desc:'Muçarela, gorgonzola, parmesão e catupiry original. Média (6 fatias).', price:52.90, img:'https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=800&q=80', alt:'Pizza saindo do forno a lenha'},
+    // Porções
+    {id:10, cat:'Porções', name:'Batata Frita Crocante', desc:'Batatas fritas sequinhas com sal de ervas e maionese da casa. Serve 2 pessoas.', price:19.90, img:'https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?auto=format&fit=crop&w=800&q=80', alt:'Porção de batata frita crocante dourada'},
+    {id:11, cat:'Porções', name:'Fritas com Cheddar e Bacon', desc:'Batata rústica coberta com cheddar cremoso e bacon crocante em cubos.', price:24.90, img:'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=80', alt:'Batata frita coberta com cheddar e bacon'},
+    {id:12, cat:'Porções', name:'Frango Crocante', desc:'Tiras de frango empanadas e fritas, com molho barbecue e molho de alho.', price:29.90, img:'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=800&q=80', alt:'Porção de frango frito crocante com molhos'},
+    // Bebidas
+    {id:13, cat:'Bebidas', name:'Suco Natural de Laranja', desc:'Laranjas espremidas na hora, sem açúcar e sem conservantes. Copo 500 ml.', price:12.90, img:'https://images.unsplash.com/photo-1554866585-cd94860890b7?auto=format&fit=crop&w=800&q=80', alt:'Copo de suco de laranja natural com laranjas ao lado'},
+    {id:14, cat:'Bebidas', name:'Milkshake de Chocolate', desc:'Sorvete de creme batido com calda de chocolate e chantilly. Copo 500 ml.', price:16.90, img:'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=800&q=80', alt:'Milkshake de chocolate com chantilly'},
+    {id:15, cat:'Bebidas', name:'Chopp Artesanal Pilsen', desc:'Chopp pilsen de cervejaria da região, servido bem gelado. Caneca 473 ml (retirada no balcão).', price:14.90, img:'https://images.unsplash.com/photo-1608270586620-248524c67de9?auto=format&fit=crop&w=800&q=80', alt:'Caneca de chopp artesanal bem gelada'},
+    // Sobremesas
+    {id:16, cat:'Sobremesas', name:'Brownie com Sorvete', desc:'Brownie de chocolate meio amargo morno, bola de sorvete de creme e calda quente.', price:18.90, img:'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=80', alt:'Sobremesa de sorvete com calda de chocolate'},
+    {id:17, cat:'Sobremesas', name:'Petit Gâteau', desc:'Bolinho de chocolate com centro cremoso, servido com sorvete e morangos.', price:17.90, img:'https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=800&q=80', alt:'Sobremesa de chocolate servida em taça'},
+    {id:18, cat:'Sobremesas', name:'Panqueca Doce de Nutella', desc:'Panqueca macia recheada de Nutella, com morangos frescos e açúcar de confeiteiro.', price:19.90, tag:'Novo', img:'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=800&q=80', alt:'Panquecas doces empilhadas com frutas e calda'}
+  ];
+
+  var state = { cat:'Todos', query:'' };
+  var cart = {}; // id -> quantidade
+
+  function money(v){ return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); }
+  function byId(id){ for(var i=0;i<ITEMS.length;i++){ if(ITEMS[i].id===id) return ITEMS[i]; } return null; }
+  function cartCount(){ var n=0; for(var k in cart){ n+=cart[k]; } return n; }
+  function subtotal(){ var s=0; for(var k in cart){ s+=byId(+k).price*cart[k]; } return s; }
+  function fee(){ var s=subtotal(); return (s===0||s>=FREE_ABOVE)?0:DELIVERY_FEE; }
+
+  // Status aberto/fechado pelo horário fictício
+  function updateStatus(){
+    var now=new Date(), h=now.getHours()+now.getMinutes()/60;
+    var open = h>=OPEN_HOUR && h<CLOSE_HOUR;
+    var box=document.getElementById('openStatus');
+    box.classList.toggle('closed', !open);
+    document.getElementById('statusText').textContent = open ? 'Aberto agora' : 'Fechado no momento';
+    document.getElementById('statusTime').textContent = '• 11h–23h';
+  }
+  updateStatus(); setInterval(updateStatus, 60000);
+
+  // Categorias (chips roláveis)
+  var catsRow=document.getElementById('catsRow');
+  CATEGORIES.forEach(function(cat){
+    var b=document.createElement('button');
+    b.className='chip'+(cat===state.cat?' active':''); b.textContent=cat; b.setAttribute('role','tab');
+    b.addEventListener('click',function(){
+      state.cat=cat;
+      Array.prototype.forEach.call(catsRow.children,function(c){ c.classList.toggle('active', c.textContent===cat); });
+      render();
+    });
+    catsRow.appendChild(b);
+  });
+
+  // Busca
+  document.getElementById('searchInput').addEventListener('input',function(e){
+    state.query=e.target.value.trim().toLowerCase(); render();
+  });
+
+  // Renderização dos itens
+  var grid=document.getElementById('itemsGrid'), emptyEl=document.getElementById('emptyState');
+  function filtered(){
+    return ITEMS.filter(function(it){
+      var okCat = state.cat==='Todos' || it.cat===state.cat;
+      var okQ = !state.query || (it.name+' '+it.desc+' '+it.cat).toLowerCase().indexOf(state.query)>-1;
+      return okCat && okQ;
+    });
+  }
+  function render(){
+    var list=filtered();
+    document.getElementById('catTitle').innerHTML = state.cat==='Todos' ? 'Cardápio <span>completo</span>' : state.cat;
+    document.getElementById('resultsInfo').textContent = list.length===1 ? '1 item' : list.length+' itens' + (state.query ? ' para “'+state.query+'”' : '');
+    emptyEl.classList.toggle('show', list.length===0);
+    grid.innerHTML=list.map(function(it){
+      var q=cart[it.id]||0;
+      var ctrl = q===0
+        ? '<button class="add-btn" data-add="'+it.id+'" aria-label="Adicionar '+it.name+' ao pedido">+</button>'
+        : '<div class="qty-ctrl"><button data-dec="'+it.id+'" aria-label="Diminuir quantidade de '+it.name+'">−</button><span class="qty">'+q+'</span><button data-inc="'+it.id+'" aria-label="Aumentar quantidade de '+it.name+'">+</button></div>';
+      return '<article class="item">'
+        + '<img src="'+it.img+'" alt="'+it.alt+'" loading="lazy">'
+        + '<div class="item-body">'
+        + (it.tag ? '<span class="item-tag">'+it.tag+'</span>' : '')
+        + '<h3>'+it.name+'</h3><p>'+it.desc+'</p>'
+        + '<div class="item-foot"><span class="price">'+money(it.price)+'</span>'+ctrl+'</div>'
+        + '</div></article>';
+    }).join('');
+    updateCartUI();
+  }
+
+  // Sacola: adicionar / remover / quantidades
+  var toastEl=document.getElementById('toast'), toastTimer=null;
+  function toast(msg){
+    toastEl.textContent=msg; toastEl.classList.add('show');
+    clearTimeout(toastTimer); toastTimer=setTimeout(function(){ toastEl.classList.remove('show'); },2200);
+  }
+  function setQty(id,q){
+    if(q<=0){ delete cart[id]; } else { cart[id]=q; }
+    render(); renderOrder();
+  }
+  document.addEventListener('click',function(e){
+    var add=e.target.closest('[data-add]'), inc=e.target.closest('[data-inc]'), dec=e.target.closest('[data-dec]');
+    if(add){ var id=+add.getAttribute('data-add'); cart[id]=(cart[id]||0)+1; render(); renderOrder(); toast(byId(id).name+' adicionado ao pedido ✓'); }
+    if(inc){ var i2=+inc.getAttribute('data-inc'); setQty(i2,(cart[i2]||0)+1); }
+    if(dec){ var i3=+dec.getAttribute('data-dec'); setQty(i3,(cart[i3]||0)-1); }
+  });
+
+  function updateCartUI(){
+    var n=cartCount(), s=subtotal();
+    var badge=document.getElementById('cartCount');
+    badge.hidden = n===0; badge.textContent=n;
+    var bar=document.getElementById('cartBarBtn');
+    bar.classList.toggle('show', n>0);
+    document.getElementById('cartBarText').textContent='Ver pedido ('+n+(n===1?' item':' itens')+')';
+    document.getElementById('cartBarTotal').textContent=money(s+fee());
+  }
+
+  // Resumo do pedido (modal)
+  var overlay=document.getElementById('orderOverlay');
+  function openOrder(){ renderOrder(); overlay.classList.add('open'); document.body.style.overflow='hidden'; }
+  function closeOrder(){ overlay.classList.remove('open'); document.body.style.overflow=''; }
+  document.getElementById('cartBarBtn').addEventListener('click',openOrder);
+  document.getElementById('headerCartBtn').addEventListener('click',function(){ if(cartCount()>0){ openOrder(); } else { toast('Sua sacola está vazia — toque no + para adicionar'); } });
+  document.getElementById('closeSheetBtn').addEventListener('click',closeOrder);
+  overlay.addEventListener('click',function(e){ if(e.target===overlay) closeOrder(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeOrder(); });
+
+  function renderOrder(){
+    var listEl=document.getElementById('orderList'), details=document.getElementById('orderDetails');
+    var ids=Object.keys(cart);
+    if(ids.length===0){
+      listEl.innerHTML='<div class="empty-order"><div class="big">🧺</div><strong>Sua sacola está vazia</strong><p>Adicione itens do cardápio para montar seu pedido.</p></div>';
+      details.style.display='none'; updateCartUI(); return;
+    }
+    details.style.display='';
+    listEl.innerHTML=ids.map(function(k){
+      var it=byId(+k), q=cart[k];
+      return '<div class="order-item">'
+        + '<img src="'+it.img+'" alt="'+it.alt+'">'
+        + '<div class="oi-body"><strong>'+it.name+'</strong><span>'+money(it.price)+' un.</span></div>'
+        + '<div class="qty-ctrl"><button data-dec="'+it.id+'" aria-label="Diminuir quantidade de '+it.name+'">−</button><span class="qty">'+q+'</span><button data-inc="'+it.id+'" aria-label="Aumentar quantidade de '+it.name+'">+</button></div>'
+        + '<span class="oi-price">'+money(it.price*q)+'</span>'
+        + '<button class="remove-btn" data-remove="'+it.id+'">remover</button>'
+        + '</div>';
+    }).join('');
+    Array.prototype.forEach.call(listEl.querySelectorAll('[data-remove]'),function(b){
+      b.addEventListener('click',function(){ setQty(+b.getAttribute('data-remove'),0); });
+    });
+    var s=subtotal(), f=fee();
+    document.getElementById('subTotalEl').textContent=money(s);
+    document.getElementById('feeEl').textContent = f===0 ? 'Grátis 🎉' : money(f);
+    document.getElementById('grandTotalEl').textContent=money(s+f);
+    updateCartUI();
+  }
+
+  document.getElementById('clearBtn').addEventListener('click',function(){
+    cart={}; render(); renderOrder(); toast('Sacola esvaziada');
+  });
+
+  // Finalizar pelo WhatsApp (placeholder fictício — demonstração)
+  document.getElementById('finishBtn').addEventListener('click',function(){
+    if(cartCount()===0) return;
+    var lines=['Olá, Point Burger! Quero fazer um pedido pelo cardápio digital:',''];
+    Object.keys(cart).forEach(function(k){
+      var it=byId(+k);
+      lines.push(cart[k]+'x '+it.name+' — '+money(it.price*cart[k]));
+    });
+    var s=subtotal(), f=fee();
+    lines.push('');
+    lines.push('Subtotal: '+money(s));
+    lines.push('Taxa de entrega: '+(f===0?'Grátis':money(f)));
+    lines.push('Total: '+money(s+f));
+    var obs=document.getElementById('obsInput').value.trim();
+    if(obs){ lines.push(''); lines.push('Observações: '+obs); }
+    lines.push('');
+    lines.push('(Pedido enviado pelo cardápio digital de demonstração)');
+    window.open(WHATSAPP+'?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');
+  });
+
+  render(); renderOrder();
+})();
+</script>
+</body>
+</html>
